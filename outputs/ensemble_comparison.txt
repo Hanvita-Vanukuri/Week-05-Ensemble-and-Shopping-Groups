@@ -1,0 +1,4 @@
+tree mean 0.885 std 0.037
+forest mean 0.973 std 0.028
+adaboost mean 0.934 std 0.036
+gradient mean 0.923 std 0.026

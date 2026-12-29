@@ -1,0 +1,295 @@
+{
+  "independent": {
+    "sample_count": 30,
+    "eps": 0.35,
+    "min_samples": 3,
+    "n_clusters": 2,
+    "n_init": 10,
+    "seed": 42,
+    "scaler_mean": [
+      6.323752538091707,
+      211.39373846894185
+    ],
+    "scaler_scale": [
+      3.549323831367148,
+      104.04247721819404
+    ],
+    "counts": {
+      "K-means": {
+        "0": 15,
+        "1": 15
+      },
+      "Hierarchical": {
+        "0": 15,
+        "1": 15
+      },
+      "DBSCAN": {
+        "-1": 1,
+        "0": 15,
+        "1": 14
+      }
+    },
+    "noise_ids": {
+      "K-means": [],
+      "Hierarchical": [],
+      "DBSCAN": [
+        30
+      ]
+    },
+    "pca_variance_ratios": [
+      0.8245935486252577,
+      0.17540645137474234
+    ],
+    "pca_components": [
+      [
+        0.7071067811865475,
+        0.7071067811865476
+      ],
+      [
+        0.7071067811865476,
+        -0.7071067811865475
+      ]
+    ],
+    "one_pc_retained": 0.8245935486252577,
+    "kmeans_inertia": 10.796127514662441
+  },
+  "workshop_original": {
+    "sample_count": 41,
+    "eps": 0.35,
+    "min_samples": 3,
+    "n_clusters": 2,
+    "n_init": 10,
+    "seed": 42,
+    "scaler_mean": [
+      5.255229529747287,
+      195.67190953516604
+    ],
+    "scaler_scale": [
+      3.2963966048226006,
+      103.48304527112413
+    ],
+    "counts": {
+      "K-means": {
+        "0": 20,
+        "1": 21
+      },
+      "Hierarchical": {
+        "0": 21,
+        "1": 20
+      },
+      "DBSCAN": {
+        "-1": 1,
+        "0": 20,
+        "1": 20
+      }
+    },
+    "noise_ids": {
+      "K-means": [],
+      "Hierarchical": [],
+      "DBSCAN": [
+        41
+      ]
+    },
+    "pca_variance_ratios": [
+      0.8617710395199158,
+      0.13822896048008415
+    ],
+    "pca_components": [
+      [
+        0.7071067811865476,
+        0.7071067811865474
+      ],
+      [
+        -0.7071067811865474,
+        0.7071067811865476
+      ]
+    ],
+    "one_pc_retained": 0.8617710395199158,
+    "kmeans_inertia": 11.628820883952764
+  },
+  "workshop_moved": {
+    "sample_count": 41,
+    "eps": 0.35,
+    "min_samples": 3,
+    "n_clusters": 2,
+    "n_init": 10,
+    "seed": 42,
+    "scaler_mean": [
+      4.940595383405823,
+      197.67190953516604
+    ],
+    "scaler_scale": [
+      2.9485490231033804,
+      100.82684672469362
+    ],
+    "counts": {
+      "K-means": {
+        "0": 21,
+        "1": 20
+      },
+      "Hierarchical": {
+        "0": 20,
+        "1": 21
+      },
+      "DBSCAN": {
+        "0": 21,
+        "1": 20
+      }
+    },
+    "noise_ids": {
+      "K-means": [],
+      "Hierarchical": [],
+      "DBSCAN": []
+    },
+    "pca_variance_ratios": [
+      0.9985095553338571,
+      0.0014904446661428861
+    ],
+    "pca_components": [
+      [
+        0.7071067811865475,
+        0.7071067811865475
+      ],
+      [
+        0.7071067811865475,
+        -0.7071067811865475
+      ]
+    ],
+    "one_pc_retained": 0.9985095553338571,
+    "kmeans_inertia": 0.3126389884452833
+  },
+  "outlier_comparison": [
+    {
+      "method": "K-means",
+      "partition_ari": 0.9023809523809524,
+      "unchanged_input_partition_ari": 1.0,
+      "changed_comembership_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "noise_ids_before": [],
+      "noise_ids_after": []
+    },
+    {
+      "method": "Hierarchical",
+      "partition_ari": 0.9023809523809524,
+      "unchanged_input_partition_ari": 1.0,
+      "changed_comembership_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "noise_ids_before": [],
+      "noise_ids_after": []
+    },
+    {
+      "method": "DBSCAN",
+      "partition_ari": 0.9511323003575686,
+      "unchanged_input_partition_ari": 1.0,
+      "changed_comembership_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        41
+      ],
+      "noise_ids_before": [
+        41
+      ],
+      "noise_ids_after": []
+    }
+  ]
+}

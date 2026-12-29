@@ -1,0 +1,5 @@
+Python 3.9.6
+Interpreter: /Users/vanukurihanvita/Downloads/week-05-ensemble-and-shopping-groups/.venv/bin/python
+NumPy 2.0.2
+scikit-learn 1.6.1
+Matplotlib 3.9.4

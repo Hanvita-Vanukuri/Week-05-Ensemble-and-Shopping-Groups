@@ -1,0 +1,111 @@
+Python 3.12.16
+Interpreter: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python
+NumPy 2.3.5
+scikit-learn 1.8.0
+Matplotlib 3.10.8
+
+--- walkthrough/lesson.py ---
+RandomForestClassifier 0.9210526315789473
+AdaBoostClassifier 0.8947368421052632
+GradientBoostingClassifier 0.9736842105263158
+KMeans [1 1 1 1 1 1 1 1 1 1]
+DBSCAN [0 0 0 0 0 0 0 0 0 0]
+AgglomerativeClustering [1 1 1 1 1 1 1 1 1 1]
+(150, 2)
+
+--- walkthrough/ensemble_comparison.py ---
+tree mean 0.885 std 0.037
+forest mean 0.973 std 0.028
+adaboost mean 0.934 std 0.036
+gradient mean 0.923 std 0.026
+
+--- walkthrough/cluster_comparison.py ---
+kmeans {np.int32(0): np.int64(20), np.int32(1): np.int64(21)}
+hierarchical {np.int64(0): np.int64(21), np.int64(1): np.int64(20)}
+dbscan {np.int64(-1): np.int64(1), np.int64(0): np.int64(20), np.int64(1): np.int64(20)}
+PCA variance ratios: [0.86177104 0.13822896]
+
+--- classification.py ---
+Iris Decision tree: accuracy=0.9211, macro F1=0.9230
+Iris Random forest: accuracy=0.8947, macro F1=0.8968
+Wine Decision tree: mean macro F1=0.8845, std=0.0373, mean fit=0.0026s
+Wine Random forest (40): mean macro F1=0.9731, std=0.0285, mean fit=0.0796s
+Wine AdaBoost (30): mean macro F1=0.9335, std=0.0362, mean fit=0.0735s
+Wine Gradient boosting (30): mean macro F1=0.9231, std=0.0258, mean fit=0.1984s
+Wine Random forest (10): mean macro F1=0.9673, std=0.0252, mean fit=0.0228s
+
+--- shopping_groups.py ---
+
+shopping_30: n=30, eps=0.35, min_samples=3, k=2
+  K-means: {'0': 15, '1': 15}, noise IDs: []
+  Hierarchical: {'0': 15, '1': 15}, noise IDs: []
+  DBSCAN: {'-1': 1, '0': 15, '1': 14}, noise IDs: [30]
+  PCA variance ratios: [0.824594 0.175406]
+  PCA components (rows): [[ 0.707107  0.707107]
+ [ 0.707107 -0.707107]]
+  One PC retains 0.824594 of variance.
+
+workshop_original: n=41, eps=0.35, min_samples=3, k=2
+  K-means: {'0': 20, '1': 21}, noise IDs: []
+  Hierarchical: {'0': 21, '1': 20}, noise IDs: []
+  DBSCAN: {'-1': 1, '0': 20, '1': 20}, noise IDs: [41]
+  PCA variance ratios: [0.861771 0.138229]
+  PCA components (rows): [[ 0.707107  0.707107]
+ [-0.707107  0.707107]]
+  One PC retains 0.861771 of variance.
+
+workshop_moved_outlier: n=41, eps=0.35, min_samples=3, k=2
+  K-means: {'0': 21, '1': 20}, noise IDs: []
+  Hierarchical: {'0': 20, '1': 21}, noise IDs: []
+  DBSCAN: {'0': 21, '1': 20}, noise IDs: []
+  PCA variance ratios: [0.99851 0.00149]
+  PCA components (rows): [[ 0.707107  0.707107]
+ [ 0.707107 -0.707107]]
+  One PC retains 0.998510 of variance.
+K-means outlier move: ARI=0.9024; changed co-membership IDs=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41]; noise [] -> []
+Hierarchical outlier move: ARI=0.9024; changed co-membership IDs=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41]; noise [] -> []
+DBSCAN outlier move: ARI=0.9511; changed co-membership IDs=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 41]; noise [41] -> []
+
+--- guided_practice.py ---
+# Sheet 3 Guided Practice (5.1–5.8)
+
+## 5.1 Aggregate ensemble predictions
+Mean = 11; absolute error = 0.
+After adding 3: mean = 14; error = 3.
+Averaging may cancel errors, but not always.
+
+## 5.2 Bootstrap diversity
+Draw 1: unique = A, B, D, E; OOB = C.
+Draw 2: unique = A, C, E; OOB = B, D.
+Repeated records contribute multiple sample positions, not new independent observations.
+
+## 5.3 Forest settings
+Illustrative F1: 20 trees 0.810, 100 trees 0.820, 500 trees 0.821; fit times: 1, 4, 21 seconds.
+20→100: gain 0.010, extra 3s. 100→500: gain 0.001, extra 17s.
+100 is a plausible candidate, subject to validation uncertainty, model size and inference latency.
+
+## 5.4 Boosting step
+Initial SSE = 32.
+Rate 0.5: predictions [11.0, 12.0, 13.0], residuals [-3.0, 0.0, 3.0], SSE 18.
+Rate 1: predictions [10, 12, 14], SSE 8. Smaller rate may still generalize better.
+
+## 5.5 Clustering representation
+Raw distances AB, AC, BC = [20.025, 20.591, 19.723].
+Standardized distances = [2.452, 2.5, 2.395].
+After converting spending to thousands: [1.0, 18.0, 17.0].
+Feature scale changes apparent similarity. Standardization is a justified choice here, not universally best.
+
+## 5.6 K-means centroid update
+Groups: [2, 4, 6], [20, 24]; updated centers [4.0, 22.0].
+Initial inertia 36; updated inertia 16.
+
+## 5.7 DBSCAN neighborhoods
+eps=.15, min_samples=2: [0, 0, 0, 1, 1, -1]. Groups near 0 and 2; 5 is noise.
+eps=.05: [-1, -1, -1, -1, -1, -1]. All noise; self is counted.
+
+## 5.8 PCA components
+Cumulative ratios: [0.48, 0.8, 0.92, 1.0].
+At least 90%: 3 components. At least 80%: 2 components. Retained variance is not predictive accuracy.
+
+
+All experiments finished successfully. See outputs/, plots/, reports/, and data/.

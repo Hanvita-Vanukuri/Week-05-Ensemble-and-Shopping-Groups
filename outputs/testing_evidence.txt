@@ -1,0 +1,10 @@
+test_clustering_and_pca (test_project.ProjectTests.test_clustering_and_pca) ... ok
+test_iris_holdout (test_project.ProjectTests.test_iris_holdout) ... ok
+test_outlier_only_change (test_project.ProjectTests.test_outlier_only_change) ... ok
+test_plots_and_reports (test_project.ProjectTests.test_plots_and_reports) ... ok
+test_wine_cv (test_project.ProjectTests.test_wine_cv) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.050s
+
+OK

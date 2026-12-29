@@ -1,0 +1,4 @@
+kmeans {np.int32(0): np.int64(20), np.int32(1): np.int64(21)}
+hierarchical {np.int64(0): np.int64(21), np.int64(1): np.int64(20)}
+dbscan {np.int64(-1): np.int64(1), np.int64(0): np.int64(20), np.int64(1): np.int64(20)}
+PCA variance ratios: [0.86177104 0.13822896]

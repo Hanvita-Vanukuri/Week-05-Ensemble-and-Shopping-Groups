@@ -1,0 +1,7 @@
+Iris Decision tree: accuracy=0.9211, macro F1=0.9230
+Iris Random forest: accuracy=0.8947, macro F1=0.8968
+Wine Decision tree: mean macro F1=0.8845, std=0.0373, mean fit=0.0006s
+Wine Random forest (40): mean macro F1=0.9731, std=0.0285, mean fit=0.0192s
+Wine AdaBoost (30): mean macro F1=0.9335, std=0.0362, mean fit=0.0177s
+Wine Gradient boosting (30): mean macro F1=0.9231, std=0.0258, mean fit=0.0439s
+Wine Random forest (10): mean macro F1=0.9673, std=0.0252, mean fit=0.0052s
